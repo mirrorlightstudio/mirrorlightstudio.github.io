@@ -2,6 +2,14 @@
 
 How to edit and rebuild the site: see **web/README.md**. This file is where things stand.
 
+## Graphify (standard in every project, to cut token usage)
+- At the start of every session, use the Graphify knowledge graph before reading files. Query it with `/graphify` or the graphify MCP tools (`query_graph`, `get_neighbors`, `shortest_path`) and open only the files it points to.
+- If `graphify-out/` is missing, build it:
+  - Mac (Claude Code): `uv tool install graphifyy && graphify install` once, then run `/graphify .` in this repo
+  - Claude app: run `graphify .` here, then add the MCP server `uvx --from "graphifyy[mcp]" graphify-mcp`
+  - Cloud session: `pip install graphifyy`, then `graphify .`
+- Rebuild the graph after big changes. `graphify-out/` is generated, so keep it out of git.
+
 ## Where things stand (2026-11-27)
 - Live at https://mirrorlightstudio.github.io (GitHub Pages serves the repo root; `npm run build` in web/ writes it). Pages are prerendered plain HTML, no JS.
 - **Home page:** Lumen Vault (live on Google Play + App Store), a "Coming soon" section with cards for Knuckle Highway and Doodle Disguise, the privacy policy (#privacy) and contact.
