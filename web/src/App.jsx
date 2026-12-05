@@ -216,7 +216,7 @@ function Privacy() {
     <section id="privacy" className="scroll-mt-16 border-t border-border/60 bg-card/30">
       <div className="mx-auto max-w-3xl px-5 py-20">
         <h2 className="font-display text-3xl font-bold">Privacy policy</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: November 25, 2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 5, 2026</p>
         <p className="mt-6 leading-relaxed text-muted-foreground">
           This policy covers every game made by Mirrorlight Studio (“we”, “us”). Each game has its own section below, because each one uses different services. The last section applies to all of our games.
         </p>
@@ -226,10 +226,16 @@ function Privacy() {
         </div>
 
         <GamePolicy id="privacy-lumen-vault" name="Lumen Vault"
-          summary={['No account needed', 'Progress stays on your device', 'Ads by Google AdMob', 'Anonymous gameplay stats']}
+          summary={['No account needed', 'Optional online save and leaderboards', 'Ads by Google AdMob', 'Anonymous gameplay stats']}
           intro="Lumen Vault is our laser escape puzzle for Android, iPhone and iPad. This section explains what information it uses and why.">
           <Section title="Information stored on your device">
-            <p>Your progress (rooms completed, stars, hearts, lantern colours, secrets found and settings) is saved on your device. A backup copy is kept in the app's own storage on the same device, so progress isn't lost if the phone clears space. This progress stays on your device: we do not run our own servers for this game, and the game does not ask for your name, email address, contacts or precise location. The services listed below (Google AdMob, Google Analytics for Firebase and RevenueCat) run on their own servers.</p>
+            <p>Your progress (rooms completed, stars, hearts, lantern colours, secrets found and settings) is saved on your device. A backup copy is kept in the app's own storage on the same device, so progress isn't lost if the phone clears space. The game does not ask for your real name, email address, contacts or precise location. The services listed below (Google AdMob, Google Firebase and RevenueCat) run on their own servers.</p>
+          </Section>
+          <Section title="Online save and leaderboards">
+            <p>Newer versions of the game keep a copy of your progress online, so it can be moved to a new phone. To do this, the game signs you in quietly with an anonymous Firebase Authentication account (a random user ID, with no email or password). Your progress, the player name you choose (optional) and the time of your last save are stored in Google Cloud Firestore, under that random ID.</p>
+            <p>If you ask for a save code in your Profile, the code is stored with your random ID so you can bring your progress to another phone. Anyone who has your code can copy your progress, so keep it to yourself.</p>
+            <p>The leaderboards show your player name with your total stars and your Daily Vault result. Other players can see these. If you don't set a name, your score is shown as “Player”.</p>
+            <p>You can delete all of this at any time in Settings &gt; Delete my online data. This removes your online save, your leaderboard scores and the anonymous account, and the game stops sending anything online from that phone. Your progress on the phone itself is kept.</p>
           </Section>
           <Section title="Advertising">
             <p>{ADMOB_TEXT}</p>
