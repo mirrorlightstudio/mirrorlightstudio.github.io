@@ -19,6 +19,8 @@ How to edit and rebuild the site: see **web/README.md**. This file is where thin
 - **Privacy policy:** sections for Lumen Vault and Knuckle Highway + "All games". Doodle Disguise needs its own section before its first test build (online play, ads, analytics).
 - `app-ads.txt` stays at the repo root (AdMob checks it).
 
+- **Dec 6 (branch lumen-update, not live):** Lumen Vault section updated for the vault-map update: 6 world cards (new tall-room screenshots, 780x1690), a "New in the latest update" panel (vault map + picture picker shots), features for shards, boosters, leaderboards, online save. Merge to main on release day so the site matches the stores.
+
 ## Next / open
 - On a game's release: replace its "Coming soon" badge and email button with Google Play / App Store buttons, and move it into the main Games section.
 - Lumen Vault's Android link uses the old published ID com.ronitgupta.lumenvault (can't change); never copy it for new games.

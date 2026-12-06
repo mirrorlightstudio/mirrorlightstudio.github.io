@@ -1,4 +1,4 @@
-import { ShieldCheck, Footprints, Sparkles, KeyRound, Languages, WifiOff, Mail, Smartphone, CalendarDays } from 'lucide-react'
+import { ShieldCheck, Footprints, Sparkles, KeyRound, Languages, WifiOff, Mail, Smartphone, CalendarDays, Gem, Undo2, Trophy, Map as MapIcon, UserRound, Cloud } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
@@ -10,18 +10,30 @@ const EMAIL = 'mirrorlightstudio@gmail.com'
 
 const worlds = [
   { img: 'archives', name: 'The Archives', text: 'Rats patrol the stacks while a red laser seals the door.' },
-  { img: 'garden', name: 'The Sunken Garden', text: 'Blinking green lasers and frogs that leap when you do.' },
   { img: 'caves', name: 'The Crystal Caves', text: 'Prisms split the light while bats circle overhead.' },
-  { img: 'heart', name: 'The Heart of Light', text: 'Every trick at once, and shadow wisps in the dark.' },
+  { img: 'garden', name: 'The Sunken Garden', text: 'Blinking green lasers and frogs that leap when you do.' },
+  { img: 'heart', name: 'The Heart of Light', text: 'Every trick so far, and shadow wisps in the dark.' },
+  { img: 'frozen', name: 'The Frozen Wing', text: 'Slide across the ice until a wall, a mirror or plain stone stops you.' },
+  { img: 'atrium', name: 'The Grand Atrium', text: 'Three floors at once. Light falls through glass, and sentinels move when you take the stairs.' },
 ]
 
 const features = [
-  { icon: ShieldCheck, title: 'Every room is solvable', text: 'Each of the 200 rooms is checked by a solver, and they get harder as you go.' },
+  { icon: ShieldCheck, title: 'Every room is solvable', text: 'Each of the 200 rooms is checked by a solver. Difficulty climbs steadily, with Hard rooms and a breather after each one.' },
   { icon: Footprints, title: 'Think before you move', text: 'Creatures step when you step. Limited sparks and five hearts make every move count.' },
-  { icon: Sparkles, title: 'New tricks each world', text: 'Crumbling floors, prisms, ice, clockwork mirrors and pressure-plate gates.' },
+  { icon: Sparkles, title: 'New tricks each world', text: 'Crumbling floors, prisms, ice, clockwork mirrors, gates, portals and stairs between floors.' },
+  { icon: Gem, title: 'Collect light shards', text: 'Grab every glowing shard in a room for a bonus, if you can find the route.' },
+  { icon: Undo2, title: 'Boosters when you need them', text: 'Rewind takes back 3 moves. The Freeze Bell stops creatures for 3 turns.' },
+  { icon: Trophy, title: 'Leaderboards', text: 'Compare total stars and Daily Vault scores, with your own profile picture.' },
   { icon: KeyRound, title: 'Secrets to find', text: 'Five hidden easter eggs unlock secret lantern colours.' },
   { icon: CalendarDays, title: 'A new room every day', text: 'The Daily Vault gives everyone the same fresh puzzle each day.' },
-  { icon: WifiOff, title: 'Free, works offline', text: 'No account and no internet needed to play.' },
+  { icon: WifiOff, title: 'Free, plays offline', text: 'No sign-up needed. Your progress also saves online, and a save code moves it to a new phone.' },
+]
+
+const updates = [
+  { icon: MapIcon, title: 'The vault is a map', text: 'Mira walks along a winding path to every room you open.' },
+  { icon: UserRound, title: 'Your profile', text: 'Pick a picture of Mira or a lantern, choose a name and see your stats.' },
+  { icon: Gem, title: 'Light shards and boosters', text: 'Shards to collect in almost every room, plus Rewind and the Freeze Bell.' },
+  { icon: Cloud, title: 'Online save', text: 'Progress saves online. A save code moves it to a new phone.' },
 ]
 
 const languages = ['English', 'Español', 'Português', 'Français', 'Deutsch', 'Bahasa Indonesia', 'हिन्दी', '日本語', '한국어', '中文']
@@ -126,6 +138,30 @@ function Stats() {
   )
 }
 
+function Updates() {
+  return (
+    <div className="mt-16 grid items-center gap-10 rounded-3xl border border-border/60 bg-card/40 p-6 md:grid-cols-[1fr_auto] md:p-10">
+      <div>
+        <Badge variant="secondary" className="mb-4 px-2.5 py-1 text-sm font-normal"><Sparkles className="size-4" /> New in the latest update</Badge>
+        <h3 className="font-display text-2xl font-bold">A whole new way through the vault</h3>
+        <p className="mt-2 max-w-lg text-muted-foreground">Every room was rebuilt tall to fill your phone screen, and the vault got a lot more to do.</p>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2">
+          {updates.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex gap-3">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="size-5" /></div>
+              <div><div className="font-semibold">{title}</div><div className="text-sm text-muted-foreground">{text}</div></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mx-auto flex gap-4">
+        <Phone src="map" alt="The vault map: Mira's path to the next room" className="w-36 -rotate-3 md:w-44" />
+        <Phone src="pictures" alt="Choosing a profile picture of Mira or a lantern" className="w-36 rotate-3 md:w-44" />
+      </div>
+    </div>
+  )
+}
+
 function Games() {
   return (
     <section id="games" className="mx-auto max-w-6xl px-5 py-20">
@@ -142,7 +178,7 @@ function Games() {
         </p>
       </div>
 
-      <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+      <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-6">
         {worlds.map(w => (
           <figure key={w.img} className="w-[62vw] max-w-[15rem] shrink-0 snap-center md:w-auto md:max-w-none">
             <Phone src={w.img} alt={`${w.name}: ${w.text}`} />
@@ -153,6 +189,8 @@ function Games() {
           </figure>
         ))}
       </div>
+
+      <Updates />
 
       <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map(({ icon: Icon, title, text }) => (
