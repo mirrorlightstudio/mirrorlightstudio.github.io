@@ -321,23 +321,37 @@ function Privacy() {
         </GamePolicy>
 
         <GamePolicy id="privacy-honkadoo" name="Honkadoo"
-          summary={['No account needed', 'Progress saved on your device', 'Optional online save', 'No ads', 'No tracking']}
+          summary={['No account needed', 'Progress saved on your device', 'Optional online save, friends and chat', 'No ads', 'No tracking']}
           intro="Honkadoo is our car puzzle game. This section explains what information it uses and why.">
           <Section title="Information stored on your device">
-            <p>Your progress (levels, stars, daily puzzle results and power-ups), your settings, your made-up name and picture, and simple game events such as when a level is won are saved on your device. The game events never leave your phone unless you choose to copy and share them. If your phone makes backups, they may include your progress.</p>
-            <p>The game does not ask for your real name, email address, phone number, contacts, photos or location. Your name in the game is picked from ready-made words, not typed.</p>
+            <p>Your progress (levels, stars, daily puzzle results and power-ups), your settings, your name in the game and picture, and simple game events such as when a level is won are saved on your device. The game events never leave your phone unless you choose to copy and share them. If your phone makes backups, they may include your progress.</p>
+            <p>The game does not ask for your real name, email address, phone number, contacts, photos or location. Your name in the game is picked from ready-made words, unless you type your own. Please don't use your real name.</p>
           </Section>
           <Section title="Online save">
             <p>Online save is off until you turn it on. It keeps a copy of your progress online so you don't lose it if you change or lose your phone. If you never turn it on and never use a save code, the game sends nothing over the internet.</p>
-            <p>When you turn it on, the game signs you in with an anonymous Firebase Authentication account: a random player ID, with no email or password. Your progress, settings, made-up name and picture, and the time of your last save are stored under that ID in Google Cloud Firestore, in the United States. We use this only to make Online save work, not for advertising or statistics.</p>
+            <p>When you turn it on, the game signs you in with an anonymous Firebase Authentication account: a random player ID, with no email or password. Your progress, settings, name in the game and picture, and the time of your last save are stored under that ID in Google Cloud Firestore, in the United States. We use this only to make Online save, friends and chat work, not for advertising or statistics.</p>
             <p>If you ask for a save code, a copy of your save is stored with that code so you can open it on another phone. Anyone who has your code can copy your progress, so keep it to yourself. Other players can't see your save.</p>
             <p>The connection is encrypted. Google runs these services for us and can see your IP address when the game connects. Learn more at <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
           </Section>
+          <Section title="Friends and gifts">
+            <p>Friends works only with Online save on. You add a friend with a friend code, and both of you must accept. There is no player search, and the game never reads your phone's contacts.</p>
+            <p>If you use Friends, the game keeps a small card for you online: your name in the game, picture, level, total stars, longest chain, today's daily puzzle result, which power-ups you have unlocked and whether your chat is on. It is shown to your friends, to players you send a request to, and to players who type your friend code.</p>
+            <p>The game also keeps your friend code, friend requests, friends list, the players you blocked, and the ready-made reactions, gifts and requests for help you send or receive.</p>
+          </Section>
+          <Section title="Chat">
+            <p>Chat is only between two friends who both turned it on. Before your first chat, the game asks what year you were born. Players who may be under 13 can't use chat. The game keeps only a yes or no on your phone, never the year, and never sends it online.</p>
+            <p>If you use chat, the messages you send and receive are stored online: the text, who sent it and when. Only the two of you can read them in the game. When either of you opens the chat, the game deletes all but the last 50 messages and any that are older than 30 days. Removing or blocking a friend deletes the whole chat for both of you.</p>
+            <p>A word filter on your phone checks typed names and messages and refuses rude words, links, email addresses and phone numbers. It can't catch everything, so never share private details in chat. You can turn chat off at any time in Settings &gt; Online save.</p>
+          </Section>
+          <Section title="Reports">
+            <p>Chat is not secret from us. You can report a friend's messages or typed name. A report sends us the reason, both random player IDs, and a copy of the last 20 messages of that chat or the reported name. A person at Mirrorlight Studio reads it and may stop a player from chatting or using a typed name. We don't read chats that nobody reported, unless the law requires it.</p>
+            <p>We keep reports for at most 90 days, then delete them. We may keep one longer only if it is needed for a police or safety matter.</p>
+          </Section>
           <Section title="Deleting your online data">
-            <p>Your online data is kept until you delete it. You can do that at any time in Settings &gt; Online save &gt; Delete my online data. This removes your online save, your save code and your player ID. Your progress on the phone is kept. You can also ask us by email: see <a href="/honkadoo/delete-data/">how to delete your Honkadoo data</a>.</p>
+            <p>Your online data is kept until you delete it, except for chat messages and reports, which are deleted as described above. You can delete it at any time in Settings &gt; Online save &gt; Delete my online data. This removes your online save, your save code, your player ID, and everything from Friends, including every chat you were in. Copies inside a report are kept for at most 90 days. Your progress on the phone is kept. You can also ask us by email: see <a href="/honkadoo/delete-data/">how to delete your Honkadoo data</a>.</p>
           </Section>
           <Section title="Children">
-            <p>The game is suitable for all ages but is not directed at children under 13. It has no ads, purchases, chat or typed names. If you believe a child has shared personal information with us, contact us and we will help remove it.</p>
+            <p>The game is suitable for all ages but is not directed at children under 13. It has no ads or purchases. Chat is not available to players who may be under 13. If you believe a child has shared personal information with us, contact us and we will help remove it.</p>
           </Section>
         </GamePolicy>
 
