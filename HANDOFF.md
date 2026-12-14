@@ -20,6 +20,7 @@ How to edit and rebuild the site: see **web/README.md**. This file is where thin
 - `app-ads.txt` stays at the repo root (AdMob checks it).
 
 - **Honkadoo (Dec 14):** not on the home page yet, but it has a privacy section (#privacy-honkadoo in App.jsx) and a delete-data page for Google Play at /honkadoo/delete-data/ (web/src/DeleteHonkadoo.jsx). When the game stores anything new online (friends, ads, stats), change both.
+- **Lumen Vault section (Dec 14):** shows the 1.4 game: 6 world cards (tall-room screenshots, 780x1690), a "New in the latest update" panel (vault map + picture picker), and features for shards, boosters, leaderboards and online save. Retake the pictures when 1.5.0 is released.
 
 ## Next / open
 - On a game's release: replace its "Coming soon" badge and email button with Google Play / App Store buttons, and move it into the main Games section.
