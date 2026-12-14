@@ -344,7 +344,7 @@ function Privacy() {
             <p>A word filter on your phone checks typed names and messages and refuses rude words, links, email addresses and phone numbers. It can't catch everything, so never share private details in chat. You can turn chat off at any time in Settings &gt; Online save.</p>
           </Section>
           <Section title="Reports">
-            <p>Chat is not secret from us. You can report a friend's messages or typed name. A report sends us the reason, both random player IDs, and a copy of the last 20 messages of that chat or the reported name. A person at Mirrorlight Studio reads it and may stop a player from chatting or using a typed name. We don't read chats that nobody reported, unless the law requires it.</p>
+            <p>Chat is not secret from us. You can report a friend's messages or typed name. A report sends us the reason, both random player IDs, and a copy of the last 20 messages of that chat or the reported name. A person at Mirrorlight Studio reads it and may stop a player from chatting or using a typed name. If several players report the same person, that person's chat can be paused automatically until we have looked. We don't read chats that nobody reported, unless the law requires it.</p>
             <p>We keep reports for at most 90 days, then delete them. We may keep one longer only if it is needed for a police or safety matter.</p>
           </Section>
           <Section title="Deleting your online data">
