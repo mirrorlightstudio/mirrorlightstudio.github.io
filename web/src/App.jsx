@@ -337,7 +337,7 @@ function Privacy() {
             <p>Your online data is kept until you delete it. You can do that at any time in Settings &gt; Online save &gt; Delete my online data. This removes your online save, your save code and your player ID. Your progress on the phone is kept. You can also ask us by email: see <a href="/honkadoo/delete-data/">how to delete your Honkadoo data</a>.</p>
           </Section>
           <Section title="Children">
-            <p>The game has no ads, purchases, chat or typed names. If you believe a child has shared personal information with us, contact us and we will help remove it.</p>
+            <p>The game is suitable for all ages but is not directed at children under 13. It has no ads, purchases, chat or typed names. If you believe a child has shared personal information with us, contact us and we will help remove it.</p>
           </Section>
         </GamePolicy>
 
