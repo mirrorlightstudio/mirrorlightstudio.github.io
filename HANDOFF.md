@@ -19,6 +19,8 @@ How to edit and rebuild the site: see **web/README.md**. This file is where thin
 - **Privacy policy:** sections for Lumen Vault and Knuckle Highway + "All games". Doodle Disguise needs its own section before its first test build (online play, ads, analytics).
 - `app-ads.txt` stays at the repo root (AdMob checks it).
 
+- **Honkadoo (Dec 14):** not on the home page yet, but it has a privacy section (#privacy-honkadoo in App.jsx) and a delete-data page for Google Play at /honkadoo/delete-data/ (web/src/DeleteHonkadoo.jsx). When the game stores anything new online (friends, ads, stats), change both.
+
 ## Next / open
 - On a game's release: replace its "Coming soon" badge and email button with Google Play / App Store buttons, and move it into the main Games section.
 - Lumen Vault's Android link uses the old published ID com.ronitgupta.lumenvault (can't change); never copy it for new games.

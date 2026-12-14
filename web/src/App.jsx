@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { ComingSoonGames, GamePage } from './ComingSoon'
+import { deleteHonkadoo, DeleteHonkadoo } from './DeleteHonkadoo'
 
 const APPSTORE_URL = 'https://apps.apple.com/app/id6819255416'
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.ronitgupta.lumenvault'
@@ -211,12 +212,12 @@ function GamePolicy({ id, name, summary, intro, children }) {
 const ADMOB_TEXT = 'The game shows ads provided by Google AdMob. To show and measure ads, AdMob may collect your device\'s advertising ID, approximate location based on your IP address, and information about how you interact with ads and the app. Where required by law, you are asked for consent before personalised ads are shown.'
 
 function Privacy() {
-  const games = [['#privacy-lumen-vault', 'Lumen Vault'], ['#privacy-knuckle-highway', 'Knuckle Highway']]
+  const games = [['#privacy-lumen-vault', 'Lumen Vault'], ['#privacy-knuckle-highway', 'Knuckle Highway'], ['#privacy-honkadoo', 'Honkadoo']]
   return (
     <section id="privacy" className="scroll-mt-16 border-t border-border/60 bg-card/30">
       <div className="mx-auto max-w-3xl px-5 py-20">
         <h2 className="font-display text-3xl font-bold">Privacy policy</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 5, 2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 14, 2026</p>
         <p className="mt-6 leading-relaxed text-muted-foreground">
           This policy covers every game made by Mirrorlight Studio (“we”, “us”). Each game has its own section below, because each one uses different services. The last section applies to all of our games.
         </p>
@@ -281,6 +282,27 @@ function Privacy() {
           </Section>
         </GamePolicy>
 
+        <GamePolicy id="privacy-honkadoo" name="Honkadoo"
+          summary={['No account needed', 'Progress saved on your device', 'Optional online save', 'No ads', 'No tracking']}
+          intro="Honkadoo is our car puzzle game. This section explains what information it uses and why.">
+          <Section title="Information stored on your device">
+            <p>Your progress (levels, stars, daily puzzle results and power-ups), your settings, your made-up name and picture, and simple game events such as when a level is won are saved on your device. The game events never leave your phone unless you choose to copy and share them. If your phone makes backups, they may include your progress.</p>
+            <p>The game does not ask for your real name, email address, phone number, contacts, photos or location. Your name in the game is picked from ready-made words, not typed.</p>
+          </Section>
+          <Section title="Online save">
+            <p>Online save is off until you turn it on. It keeps a copy of your progress online so you don't lose it if you change or lose your phone. If you never turn it on and never use a save code, the game sends nothing over the internet.</p>
+            <p>When you turn it on, the game signs you in with an anonymous Firebase Authentication account: a random player ID, with no email or password. Your progress, settings, made-up name and picture, and the time of your last save are stored under that ID in Google Cloud Firestore, in the United States. We use this only to make Online save work, not for advertising or statistics.</p>
+            <p>If you ask for a save code, a copy of your save is stored with that code so you can open it on another phone. Anyone who has your code can copy your progress, so keep it to yourself. Other players can't see your save.</p>
+            <p>The connection is encrypted. Google runs these services for us and can see your IP address when the game connects. Learn more at <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+          </Section>
+          <Section title="Deleting your online data">
+            <p>Your online data is kept until you delete it. You can do that at any time in Settings &gt; Online save &gt; Delete my online data. This removes your online save, your save code and your player ID. Your progress on the phone is kept. You can also ask us by email: see <a href="/honkadoo/delete-data/">how to delete your Honkadoo data</a>.</p>
+          </Section>
+          <Section title="Children">
+            <p>The game has no ads, purchases, chat or typed names. If you believe a child has shared personal information with us, contact us and we will help remove it.</p>
+          </Section>
+        </GamePolicy>
+
         <Card id="privacy-all" className="mt-8 scroll-mt-20 bg-background/60">
           <CardHeader><CardTitle className="font-display text-2xl">All games</CardTitle></CardHeader>
           <CardContent className="space-y-8 leading-relaxed">
@@ -289,7 +311,7 @@ function Privacy() {
                 <li>You can reset or limit your advertising ID in your device settings.</li>
                 <li>On iPhone and iPad, you can change tracking permission at any time in Settings → Privacy &amp; Security → Tracking.</li>
                 <li>Where available, you can change your ad consent choices from the privacy choices button in the game's settings.</li>
-                <li>You can delete all game data by uninstalling the game or clearing its storage.</li>
+                <li>You can delete the game data on your phone by uninstalling the game or clearing its storage. Online data is deleted separately, as described in each game's section.</li>
                 <li>You can contact us at any time with questions or requests about your data.</li>
               </ul>
             </Section>
@@ -324,7 +346,7 @@ export default function App({ page }) {
     <>
       <Nav />
       <main>
-        {page ? <GamePage slug={page} /> : <>
+        {page === deleteHonkadoo.slug ? <DeleteHonkadoo /> : page ? <GamePage slug={page} /> : <>
           <Hero />
           <Stats />
           <Games />
