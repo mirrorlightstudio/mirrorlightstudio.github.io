@@ -255,7 +255,7 @@ function Privacy() {
     <section id="privacy" className="scroll-mt-16 border-t border-border/60 bg-card/30">
       <div className="mx-auto max-w-3xl px-5 py-20">
         <h2 className="font-display text-3xl font-bold">Privacy policy</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 17, 2026</p>
+        <p className="mt-2 text-sm text-muted-foreground">Last updated: December 18, 2026</p>
         <p className="mt-6 leading-relaxed text-muted-foreground">
           This policy covers every game made by Mirrorlight Studio (“we”, “us”). Each game has its own section below, because each one uses different services. The last section applies to all of our games.
         </p>
@@ -321,7 +321,7 @@ function Privacy() {
         </GamePolicy>
 
         <GamePolicy id="privacy-honkadoo" name="Honkadoo"
-          summary={['No account needed', 'Progress saved on your device', 'Optional online save, friends and chat', 'Ads by Google AdMob', 'Play data you can turn off']}
+          summary={['No account needed', 'Progress saved on your device', 'Optional online save, friends and chat', 'Ads by Google AdMob', 'Play data and crash reports you can turn off']}
           intro="Honkadoo is our car puzzle game. This section explains what information it uses and why.">
           <Section title="Information stored on your device">
             <p>Your progress (levels, stars, daily puzzle results and power-ups), your settings, your name in the game and picture, are saved on your device. If your phone makes backups, they may include your progress.</p>
@@ -336,6 +336,10 @@ function Privacy() {
           <Section title="Play data">
             <p>If “Help improve the game” is on in Settings (it is on at first), the Honkadoo app on iPhone and Android sends short game events to Google Analytics for Firebase: for example that level 12 was won in 3 taps and 41 seconds, or that a power-up was used. They help us find levels that are too hard and make the game better. They do not include your names, friends, chat, codes or anything else you type, and they are not linked to your online save.</p>
             <p>Play data does not use your advertising ID, and we do not sell or share it for ads. Google processes the events for us; it also receives the app version, phone model and system, language and rough country. You can turn this off at any time in Settings &gt; Help improve the game; nothing more is sent from then on. To ask us to delete play data, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          </Section>
+          <Section title="Crash reports">
+            <p>If “Help improve the game” is on in Settings, the Honkadoo app on iPhone and Android sends a crash report to Firebase Crashlytics when the game crashes or hits an error: where in the game's code it happened, the screen and level, the app version, the phone model and system, and how much memory was free. It helps us find and fix what breaks.</p>
+            <p>A crash report never includes your names, friends, chat or codes, it is not linked to you or your online save, and it is not used for ads or tracking. Google processes these reports for us and keeps them for 90 days. Turn “Help improve the game” off at any time and no more crash reports are sent; to ask us to delete them, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
           </Section>
           <Section title="Ads">
             <p>The Honkadoo app on iPhone and Android shows ads from Google AdMob: a short video when you ask for a hint after level 9, and sometimes an ad between levels. To show and measure ads, Google may use your phone's advertising ID, your rough location from your internet address, and information about the ads you see.</p>
